@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive cyberpunk developer portfolio for a 3rd-year B.Tech CSE student — live neural canvas, interactive skill constellation graph, working CLI terminal, and project case studies." />
+  <title>Daksh Bisht // B.Tech CSE · Interactive Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <div id="matrix-overlay" class="matrix-overlay" role="dialog" aria-label="Matrix Rain">
+    <canvas id="matrix-canvas"></canvas>
+    <div class="matrix-hint">MATRIX_MODE :: CLICK ANYWHERE OR PRESS ESC TO EXIT</div>
+  </div>
+
+  <header class="hud-nav" id="hud-nav">
+    <a href="#top" class="brand" aria-label="Home">
+      <span class="brand-mark">&gt;_</span>
+      <span>
+        <span id="nav-brand-name">DAKSH-BISHT</span>
+        <span class="brand-sub"><span class="status-dot"></span> <span id="nav-availability">OPEN TO INTERNSHIPS</span></span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#skills" data-nav="skills">01.Skills</a></li>
+        <li><a href="#projects" data-nav="projects">02.Projects</a></li>
+        <li><a href="#journey" data-nav="journey">03.Journey</a></li>
+        <li><a href="#contact" data-nav="contact">04.Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-controls">
+      <div class="theme-swatches" id="theme-swatches" role="group" aria-label="Accent color theme"></div>
+
+      <button class="icon-btn" id="scanline-toggle" title="Toggle CRT scanlines" aria-label="Toggle CRT scanlines">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <line x1="2" y1="9" x2="22" y2="9"/>
+          <line x1="2" y1="14" x2="22" y2="14"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="sound-toggle" title="Toggle UI synth sound (Off)" aria-label="Toggle UI synth sound">
+        <svg id="sound-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <svg id="sound-icon-on" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+
+      <button class="cmd-btn" id="open-palette-btn" aria-label="Open Command Palette">
+        <span class="label">Commands</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#skills">01. Skill Constellation</a>
+    <a href="#projects">02. Featured Projects</a>
+    <a href="#journey">03. Academic Journey</a>
+    <a href="#contact">04. Contact &amp; Dispatch</a>
+    <a href="#top" id="mobile-open-term">&gt;_ Open Full Terminal</a>
+  </div>
+
+  <main class="site-shell" id="top">
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span id="hero-badge">B.TECH CSE · 3RD YEAR</span>
+            <span class="dot-divider">//</span>
+            <span>SYS.ONLINE</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="hero-name" data-scramble="Daksh Bisht">Daksh Bisht</span><br />
+            <span class="accent-gradient" id="hero-accent">Digital Solutions</span>
+          </h1>
+
+          <div class="hero-role" aria-live="polite">
+            <span class="prompt-prefix">$&gt;</span>
+            <span id="role-rotator">Full-Stack Systems Builder</span><span class="cursor-blink" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#skills" class="btn btn-ghost">Skill Constellation</a>
+            <button class="btn btn-subtle" id="hero-term-btn">&gt;_ Launch CLI</button>
+          </div>
+
+          <div class="hero-meta-bar">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="hero-location">India</span>
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="hero-clock">--:--:-- IST</span>
+            </span>
+            <span>Click anywhere on the canvas to pulse neurons</span>
+          </div>
+        </div>
+
+        <div class="terminal-window" id="hero-terminal">
+          <div class="terminal-chrome">
+            <div class="terminal-dots" aria-hidden="true">
+              <span class="dot-r"></span>
+              <span class="dot-y"></span>
+              <span class="dot-g"></span>
+            </div>
+            <div class="terminal-title" id="hero-term-title">daksh-bisht@portfolio: ~ (zsh)</div>
+            <button class="terminal-expand-btn" id="expand-term-btn" title="Open fullscreen terminal">Expand</button>
+          </div>
+
+          <div class="terminal-output" id="hero-term-output" role="log" aria-live="polite"></div>
+
+          <form class="term-input-row" id="hero-term-form" autocomplete="off">
+            <span class="term-prompt" id="hero-term-prompt">daksh-bisht:~$</span>
+            <input
+              type="text"
+              class="term-input"
+              id="hero-term-input"
+              placeholder="type 'help', 'platepulse', 'portfolio', or 'matrix'..."
+              aria-label="Interactive terminal command input"
+              spellcheck="false"
+            />
+          </form>
+
+          <div class="term-chips" aria-label="Quick terminal commands">
+            <button type="button" class="term-chip" data-cmd="help">help</button>
+            <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+            <button type="button" class="term-chip" data-cmd="platepulse">platepulse</button>
+            <button type="button" class="term-chip" data-cmd="portfolio">portfolio</button>
+            <button type="button" class="term-chip" data-cmd="skills">skills</button>
+            <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
+            <button type="button" class="term-chip" data-cmd="matrix">matrix</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip reveal" id="stats-strip"></div>
+    </section>
+
+    <section class="section container" id="skills">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">01 // Interactive Force Graph</div>
+          <h2 class="section-title">Skill Constellation</h2>
+          <p class="section-desc">
+            Drag nodes, hover to trace connected capabilities, filter by domain, or click any node to inspect depth and linked projects.
+          </p>
+        </div>
+      </div>
+
+      <div class="constellation-controls reveal">
+        <div class="filter-group" id="skill-filters"></div>
+
+        <div class="graph-toolbar">
+          <input type="search" id="skill-search" class="skill-search" placeholder="Search skill node..." aria-label="Search skill node" />
+          <button type="button" class="btn btn-subtle" id="graph-pause-btn">Pause</button>
+          <button type="button" class="btn btn-subtle" id="graph-reset-btn">Reset</button>
+          <button type="button" class="btn btn-subtle" id="graph-view-btn">List View</button>
+        </div>
+      </div>
+
+      <div class="constellation-layout reveal" id="constellation-layout">
+        <div class="graph-stage" id="graph-stage">
+          <canvas id="skill-graph-canvas" aria-label="Interactive physics force graph of technical skills"></canvas>
+          <div class="graph-hud-badge">DRAG NODES · HOVER TO TRACE · CLICK TO INSPECT</div>
+        </div>
+
+        <aside class="graph-inspector" id="graph-inspector" aria-live="polite">
+          <div class="inspector-kicker">NODE TELEMETRY</div>
+          <div>
+            <div class="inspector-name" id="insp-name">Python 3.13</div>
+            <div style="margin-top:8px;">
+              <span class="inspector-cat-pill" id="insp-cat">Languages</span>
+            </div>
+          </div>
+
+          <div class="proficiency-wrap">
+            <div class="proficiency-top">
+              <span>Signal Strength</span>
+              <span id="insp-level-text">92%</span>
+            </div>
+            <div class="proficiency-bar">
+              <div class="proficiency-fill" id="insp-level-bar" style="width:92%"></div>
+            </div>
+          </div>
+
+          <p class="inspector-desc" id="insp-desc"></p>
+
+          <div>
+            <div class="inspector-kicker" style="margin-bottom:8px;">Connected Nodes</div>
+            <div class="inspector-chips" id="insp-links"></div>
+          </div>
+
+          <div class="inspector-projects">
+            <div class="inspector-kicker">Used In Projects</div>
+            <div id="insp-projects-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="skills-list-view" id="skills-list-view"></div>
+    </section>
+
+    <section class="section container" id="projects">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">02 // Deployed &amp; Architected</div>
+          <h2 class="section-title">Featured Builds</h2>
+          <p class="section-desc">
+            Click any card to open its full engineering case-study drawer, architecture pipeline, and code structure.
+          </p>
+        </div>
+        <div class="filter-group" id="project-filters"></div>
+      </div>
+
+      <div class="projects-grid reveal" id="projects-grid"></div>
+    </section>
+
+    <section class="section container" id="journey">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">03 // Education &amp; Execution Log</div>
+          <h2 class="section-title">Education &amp; Journey</h2>
+          <p class="section-desc" id="journey-college-line">
+            B.Tech in Computer Science &amp; Engineering — from core CS foundations to production-grade systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline reveal" id="journey-timeline"></div>
+    </section>
+
+    <section class="section container" id="contact">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">04 // Open Channel</div>
+          <h2 class="section-title">Establish Connection</h2>
+          <p class="section-desc">
+            Looking for a hungry 3rd-year CSE intern, hackathon teammate, or builder for an interesting systems problem? Ping me directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-grid reveal">
+        <div class="contact-panel">
+          <div class="drawer-section-title">Direct Uplinks</div>
+          <p style="color:var(--text-secondary);font-size:0.93rem;">
+            Reach out directly for internships, web development collaborations, or tech projects.
+          </p>
+
+          <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-primary" id="copy-email-btn">Copy Email</button>
+            <a href="#projects" class="btn btn-ghost" id="resume-link-btn">Resume / CV</a>
+          </div>
+
+          <div class="social-list" id="social-list"></div>
+          <div id="career-goal-box"></div>
+        </div>
+
+        <div class="contact-panel">
+          <div class="drawer-section-title">Transmit Message</div>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="c-name">SENDER_NAME</label>
+              <input id="c-name" type="text" class="form-input" placeholder="Recruiter / Founder / Peer" required />
+            </div>
+            <div class="form-group">
+              <label for="c-email">REPLY_ADDRESS</label>
+              <input id="c-email" type="email" class="form-input" placeholder="name@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="c-msg">PAYLOAD</label>
+              <textarea id="c-msg" class="form-input" placeholder="Tell me about the internship, project, or collaboration..." required></textarea>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <button type="submit" class="btn btn-primary">Open Email Draft</button>
+              <button type="button" class="btn btn-subtle" id="copy-draft-btn">Copy Formatted</button>
+            </div>
+            <div id="contact-status" style="margin-top:12px;font-family:var(--font-mono);font-size:0.76rem;color:var(--accent-2);min-height:1.2em;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer container">
+      <div class="footer-inner">
+        <span id="footer-copy">© 2026 Daksh Bisht · Built with zero build tools (HTML / CSS / Canvas2D)</span>
+        <span>Press <kbd style="padding:2px 6px;border-radius:4px;border:1px solid var(--border-subtle);color:var(--accent);">Ctrl+K</kbd> for Command Palette · Type <code style="color:var(--accent-2);">matrix</code> in terminal</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="case-drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <div class="inspector-kicker" id="drawer-badge">CASE STUDY</div>
+        <h3 id="drawer-title" style="font-family:var(--font-display);font-size:1.35rem;color:#fff;">Project</h3>
+      </div>
+      <button class="icon-btn" id="drawer-close-btn" aria-label="Close project drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="palette-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-box">
+      <div class="palette-input-wrap">
+        <span style="color:var(--accent);font-family:var(--font-mono);font-weight:700;">&gt;</span>
+        <input type="text" class="palette-input" id="palette-input" placeholder="Jump to section, open project, focus skill, switch theme..." autocomplete="off" />
+        <kbd style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);padding:2px 6px;border-radius:5px;border:1px solid var(--border-subtle);">ESC</kbd>
+      </div>
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-terminal-backdrop" id="modal-terminal-backdrop" role="dialog" aria-modal="true" aria-label="Fullscreen interactive terminal">
+    <div class="terminal-window">
+      <div class="terminal-chrome">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+        <div class="terminal-title" id="modal-term-title">daksh-bisht@portfolio: ~ (fullscreen)</div>
+        <button class="terminal-expand-btn" id="close-modal-term-btn">Close</button>
+      </div>
+      <div class="terminal-output" id="modal-term-output"></div>
+      <form class="term-input-row" id="modal-term-form" autocomplete="off">
+        <span class="term-prompt" id="modal-term-prompt">daksh-bisht:~$</span>
+        <input type="text" class="term-input" id="modal-term-input" placeholder="type 'help' for commands..." spellcheck="false" />
+      </form>
+      <div class="term-chips">
+        <button type="button" class="term-chip" data-cmd="help" data-modal="1">help</button>
+        <button type="button" class="term-chip" data-cmd="neofetch" data-modal="1">neofetch</button>
+        <button type="button" class="term-chip" data-cmd="platepulse" data-modal="1">platepulse</button>
+        <button type="button" class="term-chip" data-cmd="skills" data-modal="1">skills</button>
+        <button type="button" class="term-chip" data-cmd="theme" data-modal="1">theme</button>
+        <button type="button" class="term-chip" data-cmd="matrix" data-modal="1">matrix</button>
+        <button type="button" class="term-chip" data-cmd="clear" data-modal="1">clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="neural-bg.js"></script>
+  <script src="skill-graph.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
