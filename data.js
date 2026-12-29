@@ -40,12 +40,12 @@ window.PORTFOLIO_DATA = {
   // ── Telemetry Stats Strip ──────────────────────────────────────────────────
   stats: [
     { value: 3, suffix: "rd", label: "Year B.Tech CSE", sub: "Core CS & Web Tech" },
-    { value: 2, suffix: "", label: "Featured Builds", sub: "PlatePulse · Portfolio" },
-    { value: 0, suffix: "", label: "Runtime Deps", sub: "In PlatePulse & Portfolio" },
+    { value: 2, suffix: "", label: "Featured Builds", sub: "PlatePulse · SuperHead Soccer" },
+    { value: 0, suffix: "", label: "Runtime Deps", sub: "Zero-Dep Engineering" },
     { value: 24, suffix: "/7", label: "Learning Mode", sub: "Exploring New Tech" }
   ],
 
-  // ── Projects (PlatePulse + Personal Portfolio) ─────────────────────────────
+  // ── Projects (PlatePulse + SuperHead Soccer) ───────────────────────────────
   projects: [
     {
       id: "platepulse",
@@ -101,50 +101,54 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "portfolio",
+      id: "superhead-soccer",
       featured: true,
-      badge: "INTERACTIVE WEB APP",
-      title: "Personal Portfolio Website",
-      subtitle: "Cyberpunk Terminal + Neural Canvas Portfolio (v2)",
-      category: ["Frontend", "Web / PWA"],
+      badge: "ARCADE WEB GAME",
+      title: "SuperHead Soccer",
+      subtitle: "1v1 Cyber-Arcade Football with 15 Superpowers & Predictive AI",
+      category: ["Game Dev", "Frontend"],
       year: "2026",
       status: "Live",
-      summary: "An evolved, responsive, zero-build developer portfolio showcasing academic background, technical skills, and engineering projects — upgrading my original static HTML5/CSS3 site into an interactive web experience.",
-      problem: "A static resume page doesn't reflect how I actually build interactive, responsive software or let visitors explore skills and architecture deeply.",
-      solution: "Engineered a pure HTML5, CSS3, and Vanilla JS portfolio featuring an ambient neural particle canvas, physics-driven Skill Constellation graph, working CLI terminal, Ctrl+K Command Palette, theme switcher, and slide-over project case studies.",
+      summary: "A zero-dependency HTML5 Canvas2D + Web Audio cyber-arcade 1v1 football game featuring 90-second matches (plus Golden Goal overtime), 6 procedural vector strikers, 15 tactical superpowers, Hard & Very Hard predictive AI, and 2-player local PvP.",
+      problem: "Browser arcade sports games often rely on heavy engines, external sprite sheets, or basic AI that fails to anticipate aerial ball trajectories and power counters.",
+      solution: "Engineered a custom 1280×720 2D physics & rendering engine in Vanilla JavaScript featuring step-based ball trajectory prediction AI, 15 equippable superpowers with cooldowns, procedural vector character animation, and synthesized Web Audio sound effects.",
       highlights: [
-        "100% zero-build Vanilla HTML5, CSS3 & Canvas2D JavaScript — deploys directly to GitHub Pages (daksh-bisht.github.io) or Netlify.",
-        "Live force-directed Skill Constellation graph with Coulomb repulsion, Hooke springs, drag physics, domain filters, and telemetry inspector.",
-        "Embedded interactive CLI terminal (help, whoami, platepulse, portfolio, skills, neofetch, theme, matrix) with command history and tab autocomplete.",
-        "Responsive glassmorphic HUD layout with 4 switchable neon accent themes, CRT scanline toggle, optional Web Audio UI synth, and accessible list view."
+        "Custom 2D physics engine: gravity, crossbar & goalpost collisions, dynamic net ripples, player-vs-player bumps, and live goal-height & striker-scale modifiers.",
+        "15 equippable superpowers (3-slot loadout): Fireball, Freeze Player, Giant Player, Shrink Enemy, Double Goal (2X), Small/Big Goal, Invisible, Clone Goalie, Plasma Bomb, Disorient, Ball Clone, Freeze Ball, Extra Time +15s, and Mirror Power.",
+        "Hard & Very Hard predictive AI + 2P Local PvP: simulates future ball bounces for aerial headers and goal-line intercepts, or lets two players battle head-to-head on one keyboard.",
+        "100% procedural visuals & audio: sweeping stadium floodlights, cheering crowd silhouettes, particle VFX, 6 animated cyber strikers, and Web Audio API synth SFX with zero external assets."
       ],
       metrics: [
-        { k: "Build Tools", v: "0 Needed" },
-        { k: "Skill Nodes", v: "19 Linked" },
-        { k: "Themes", v: "4 Presets" },
-        { k: "Responsive", v: "390px → 4K" }
+        { k: "Superpowers", v: "15 Powers" },
+        { k: "Strikers", v: "6 Fighters" },
+        { k: "Game Modes", v: "2 AI + 2P PvP" },
+        { k: "Dependencies", v: "0 External" }
       ],
       architecture: [
-        { node: "data.js", detail: "Single config source" },
-        { node: "Canvas2D FX", detail: "Neural bg + Force graph" },
-        { node: "CLI & Palette", detail: "Commands + Ctrl+K" },
-        { node: "Responsive UI", detail: "390px → Desktop" }
+        { node: "Menu & Loadout", detail: "Mode, Striker & 3 Powers" },
+        { node: "Physics Engine", detail: "1280×720 · Collisions" },
+        { node: "Predictive AI", detail: "Trajectory + Counters" },
+        { node: "Canvas2D + Audio", detail: "Stadium VFX + Synth" }
       ],
       codeSnippet: {
-        filename: "portfolio/ — zero-dependency structure",
-        code: `portfolio/
-├── index.html       # Semantic HUD & modal shells
-├── styles.css       # Glassmorphism + live CSS themes
-├── data.js          # Single source of truth config
-├── neural-bg.js     # Interactive particle mesh canvas
-├── skill-graph.js   # Physics force-directed graph
-└── app.js           # CLI, Command Palette & Drawer`
+        filename: "Superhead-soccer/ — modular Vanilla JS engine",
+        code: `Superhead-soccer/
+├── index.html          # Menu setup, HUD & match screens
+├── styles.css          # Cyber-arcade UI & responsive layout
+└── js/
+    ├── game.js         # Match loop, input & loadout state
+    ├── physics.js      # 1280×720 pitch, crossbars & collisions
+    ├── ai.js           # Predictive Hard / Very Hard AI
+    ├── powers.js       # 15 superpowers, cooldowns & effects
+    ├── characters.js   # 6 procedural vector strikers
+    ├── renderer.js     # Stadium spotlights, crowd & VFX
+    └── audio.js        # Procedural Web Audio API SFX`
       },
-      stack: ["HTML5", "CSS3", "JavaScript", "Canvas2D", "Responsive Design", "Git / GitHub"],
-      skillIds: ["html5", "css3", "javascript", "pwa", "git"],
+      stack: ["JavaScript", "HTML5", "CSS3", "Canvas2D", "Web Audio API", "Game Physics", "AI Logic"],
+      skillIds: ["javascript", "html5", "css3", "git"],
       links: {
-        github: "https://github.com/Daksh-bisht",
-        demo: "https://daksh-bisht.github.io"
+        github: "https://github.com/Daksh-bisht/Superhead-soccer",
+        demo: "https://daksh-bisht.github.io/Superhead-soccer/"
       }
     }
   ],

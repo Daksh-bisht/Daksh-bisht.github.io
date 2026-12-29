@@ -658,7 +658,7 @@
   const termHistory = [];
   let histIndex = -1;
   const knownCommands = [
-    "help", "whoami", "projects", "platepulse", "portfolio", "skills", "journey",
+    "help", "whoami", "projects", "platepulse", "superhead", "superhead-soccer", "skills", "journey",
     "neofetch", "contact", "theme", "pulse", "matrix", "clear", "ls",
     "cat", "date", "resume", "sudo", "echo"
   ];
@@ -705,9 +705,9 @@
       case "help":
         writeAll("AVAILABLE COMMANDS:", "accent");
         writeAll("  whoami          → Profile, goal & hobbies");
-        writeAll("  projects        → List builds (PlatePulse & Portfolio)");
+        writeAll("  projects        → List builds (PlatePulse & SuperHead Soccer)");
         writeAll("  platepulse      → Open flagship PlatePulse case study");
-        writeAll("  portfolio       → Open Portfolio Website case study");
+        writeAll("  superhead       → Open SuperHead Soccer case study");
         writeAll("  skills          → Jump to Skill Constellation graph");
         writeAll("  journey         → Show Education & B.Tech timeline");
         writeAll("  neofetch        → System specs & stack summary");
@@ -726,15 +726,16 @@
         writeAll(`Status: ${DATA.profile.availability}`, "success");
         break;
       case "ls":
-        writeAll("about.txt   platepulse/   portfolio/   skills.graph   education.log   contact.card", "success");
+        writeAll("about.txt   platepulse/   superhead-soccer/   skills.graph   education.log   contact.card", "success");
         break;
       case "cat": {
         const target = (args[0] || "").toLowerCase().replace(/\.[^/.]+$/, "").replace("/", "");
-        if (!target) writeAll("usage: cat <platepulse | portfolio | about | contact>", "warn");
+        if (!target) writeAll("usage: cat <platepulse | superhead-soccer | about | contact>", "warn");
         else if (target === "about") executeCommand("whoami");
         else if (target === "contact") executeCommand("contact");
         else {
-          const proj = DATA.projects.find(p => p.id === target);
+          const resolvedId = (target === "superhead" || target === "soccer") ? "superhead-soccer" : target;
+          const proj = DATA.projects.find(p => p.id === resolvedId);
           if (proj) {
             writeAll(`[${proj.title}] ${proj.subtitle}`, "accent");
             writeAll(proj.summary);
@@ -747,7 +748,7 @@
       case "projects":
         writeAll("FEATURED PROJECTS:", "accent");
         DATA.projects.forEach((p, i) => writeAll(`  [${i + 1}] ${p.title.padEnd(26)} (${p.year}) — ${p.category.join(", ")}`));
-        writeAll("Tip: run 'platepulse' or 'portfolio' to open its case study drawer.", "muted");
+        writeAll("Tip: run 'platepulse' or 'superhead' to open its case study drawer.", "muted");
         $("#projects").scrollIntoView({ behavior: "smooth" });
         break;
       case "platepulse":
@@ -755,10 +756,12 @@
         writeAll("Zero-dep Python 3.13 + SQLite WAL + AI Matching Agent + Bilingual PWA", "muted");
         openProjectDrawer("platepulse");
         break;
-      case "portfolio":
-        writeAll("Opening Personal Portfolio case-study drawer...", "success");
-        writeAll("HTML5 + CSS3 + Vanilla JS + Neural Canvas + Force Graph", "muted");
-        openProjectDrawer("portfolio");
+      case "superhead":
+      case "superhead-soccer":
+      case "soccer":
+        writeAll("Opening SuperHead Soccer case-study drawer...", "success");
+        writeAll("HTML5 Canvas2D + 15 Superpowers + Predictive AI + Web Audio SFX", "muted");
+        openProjectDrawer("superhead-soccer");
         break;
       case "skills":
         writeAll("Navigating to interactive Skill Constellation graph...", "success");
@@ -772,7 +775,7 @@
         writeAll("   ___  ___", "accent");
         writeAll("  |   \\| _ )   user     : " + DATA.profile.name, "accent");
         writeAll("  | |) | _ \\   degree   : B.Tech CSE (Year 3)", "accent");
-        writeAll("  |___/|___/   builds   : PlatePulse · Portfolio", "success");
+        writeAll("  |___/|___/   builds   : PlatePulse · SuperHead Soccer", "success");
         writeAll("               stack    : Py · C · JS · HTML/CSS", "success");
         writeAll("               from     : Mhow, M.P., India", "success");
         break;
@@ -830,7 +833,7 @@
 
     const bootLines = [
       ["[BOOT] Initializing Daksh Bisht portfolio kernel v2.0...", "muted"],
-      ["[OK]   Loaded builds: PlatePulse & Personal Portfolio", "success"],
+      ["[OK]   Loaded builds: PlatePulse & SuperHead Soccer", "success"],
       ["[OK]   Skill Constellation physics engine online (19 nodes)", "success"],
       ["Type 'help' or click a chip below to explore.", "accent"]
     ];
